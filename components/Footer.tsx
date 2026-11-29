@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Inter_Tight } from "next/font/google";
 import {
   EMAIL,
   FULL_NAME,
@@ -13,7 +14,14 @@ const profileLinks: { href: string; label: string }[] = [
   { href: PROFILES.github2, label: "GitHub (Dobgim)" },
   { href: PROFILES.linkedin, label: "LinkedIn" },
   { href: PROFILES.upwork, label: "Upwork" },
+  { href: PROFILES.tiktok, label: "TikTok" },
 ];
+
+const wordmarkFont = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["900"],
+  display: "swap",
+});
 
 const linkClass =
   "text-zinc-600 underline-offset-4 transition-colors hover:text-sky-700 hover:underline dark:text-zinc-400 dark:hover:text-sky-400";
@@ -56,6 +64,13 @@ export default function Footer() {
           <Link href="/contact" className="underline-offset-4 hover:underline">
             Contact
           </Link>
+        </p>
+      </div>
+      <div className="mx-auto max-w-6xl overflow-hidden px-4 pb-6" aria-hidden="true">
+        <p
+          className={`${wordmarkFont.className} select-none whitespace-nowrap text-center text-[clamp(2.5rem,12vw,10rem)] leading-[0.85] tracking-[-0.06em] text-sky-900 dark:text-sky-100`}
+        >
+          Dobgima Joshua<span className="text-red-600">.</span>
         </p>
       </div>
     </footer>

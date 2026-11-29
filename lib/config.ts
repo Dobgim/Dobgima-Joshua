@@ -54,6 +54,7 @@ export const PROFILES = {
   linkedin: "https://www.linkedin.com/in/dobgima-joshua-2291a7301/",
   upwork:
     "https://www.upwork.com/freelancers/~015865bd83a84b1d34?mp_source=share",
+  tiktok: "https://www.tiktok.com/@joshuakimmich196",
 } as const;
 
 /** Identity profiles, for sameAs and rel="me" links. */
