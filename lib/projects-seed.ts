@@ -330,6 +330,7 @@ export const seedProjects: Project[] = [
   },
   {
     slug: "webuild-group",
+    screenshot: "/projects/webuild-group.webp",
     kind: "Client project",
     name: "Webuild Group",
     tagline: "Corporate website for a global construction and infrastructure group.",
