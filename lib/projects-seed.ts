@@ -284,6 +284,7 @@ export const seedProjects: Project[] = [
   },
   {
     slug: "building-project",
+    screenshot: "/projects/building-project.webp",
     kind: "Client project",
     name: "Building Project",
     tagline: "Bilingual website for an Italian steel-structure engineering firm.",
@@ -305,6 +306,7 @@ export const seedProjects: Project[] = [
   },
   {
     slug: "tecno-costruzioni",
+    screenshot: "/projects/tecno-costruzioni.webp",
     kind: "Client project",
     name: "Tecno Costruzioni",
     tagline: "Website for an Italian construction company, built on Wix.",
