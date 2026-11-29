@@ -132,68 +132,6 @@ export const seedProjects: Project[] = [
     result: "Live on Vercel.",
   },
   {
-    slug: "cushman-golf-carts",
-    gallery: [
-      { src: "/projects/cushman-golf-carts--inventory.webp", caption: "Inventory page with search and category filters" },
-      { src: "/projects/cushman-golf-carts--brand.webp", caption: "Brand landing page targeting Club Car searches in South Africa" },
-    ],
-    screenshot: "/projects/cushman-golf-carts.webp",
-    kind: "Client project",
-    name: "Cushman Golf Carts SA",
-    tagline: "Golf cart sales, hire and parts website for a South African dealer.",
-    role: "Developer, SEO & maintenance",
-    liveUrl: "https://cushmancarts.co.za",
-    featured: false,
-    schemaType: "CreativeWork",
-    techStack: ["React", "PHP", "Hostinger", "SEO"],
-    problem:
-      "A golf cart dealer in Bloemfontein needed a professional online showroom to reach buyers and hire customers across South Africa, and to turn visitors into enquiries.",
-    whatIBuilt:
-      "The website for Cushman Golf Carts SA, presenting new and used electric and petrol golf carts for sale and hire, plus spare parts, batteries, repairs and nationwide delivery.",
-    myRole:
-      "Dobgima Joshua Foncham designed and developed the website, deployed it on Hostinger, and runs its SEO and ongoing maintenance, including the enquiry form that delivers customer messages by email.",
-    keyFeatures: [
-      "Showroom for new and used electric and petrol golf carts",
-      "Sale and hire options, spare parts, batteries and repairs",
-      "Quote and financing enquiries through a PHP contact form with email delivery",
-      "WhatsApp contact and nationwide delivery information",
-      "SEO for South African search: page titles, descriptions and structured content for golf cart sales and hire",
-      "Ongoing maintenance: updates, fixes and keeping the site fast and online",
-    ],
-    result: "Live at cushmancarts.co.za, with SEO and maintenance ongoing.",
-  },
-  {
-    slug: "best-golf-carts-usa",
-    gallery: [
-      { src: "/projects/best-golf-carts-usa--shop.webp", caption: "Shop page with category filters, sorting and product grid" },
-      { src: "/projects/best-golf-carts-usa--product.webp", caption: "Product page with specifications, price and enquiry actions" },
-    ],
-    screenshot: "/projects/best-golf-carts-usa.webp",
-    kind: "Client project",
-    name: "Best Golf Carts USA",
-    tagline: "E-commerce store for golf cart parts and accessories across the USA.",
-    role: "Developer",
-    liveUrl: "https://bestgolfcartsusa.com",
-    featured: false,
-    schemaType: "SoftwareApplication",
-    applicationCategory: "ShoppingApplication",
-    techStack: ["React", "Vite", "Supabase", "Stripe", "Hostinger"],
-    problem:
-      "Golf cart owners need an easy way to find the right parts and upgrades for their make and model, and buy them online with fast delivery anywhere in the United States.",
-    whatIBuilt:
-      "Best Golf Carts USA, an online store for golf cart parts and accessories for Club Car, EZGO and Yamaha carts, from brakes and lift kits to lithium batteries, motors, wheels and tires.",
-    myRole:
-      "Dobgima Joshua Foncham designed and developed the store: the product catalogue, search, cart, checkout and customer features, backed by Supabase and deployed on Hostinger.",
-    keyFeatures: [
-      "Product catalogue with categories for parts, accessories, tires and wheels",
-      "Product search, wishlist and shopping cart",
-      "Secure card checkout with Stripe",
-      "Customer accounts and order tracking by order ID",
-      "Blog and search-friendly pages for golf cart parts",
-    ],
-    result: "Live at bestgolfcartsusa.com.",
-  },
-  {
     slug: "logistics-tracking-platform",
     screenshot: "/projects/logistics-tracking-platform.webp",
     name: "Logistics Tracking Platform",

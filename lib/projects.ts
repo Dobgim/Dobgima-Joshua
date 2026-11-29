@@ -43,8 +43,6 @@ export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 /** Used until a project has a category saved in the database. */
 const DEFAULT_CATEGORIES: Record<string, ProjectCategory> = {
   motorwise: "Automotive",
-  "cushman-golf-carts": "Automotive",
-  "best-golf-carts-usa": "Automotive",
   "building-project": "Construction & Engineering",
   "tecno-costruzioni": "Construction & Engineering",
   "webuild-group": "Construction & Engineering",

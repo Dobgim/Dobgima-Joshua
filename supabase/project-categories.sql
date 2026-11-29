@@ -13,8 +13,6 @@ alter table public.projects add constraint projects_category_check check (
 update public.projects set category = c.category
 from (values
   ('motorwise', 'Automotive'),
-  ('cushman-golf-carts', 'Automotive'),
-  ('best-golf-carts-usa', 'Automotive'),
   ('building-project', 'Construction & Engineering'),
   ('tecno-costruzioni', 'Construction & Engineering'),
   ('webuild-group', 'Construction & Engineering'),

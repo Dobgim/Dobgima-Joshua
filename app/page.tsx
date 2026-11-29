@@ -73,7 +73,7 @@ const reasons = [
   },
   {
     title: "Proven on real products",
-    body: "Founder of MotorWise and Home237, with websites built for businesses in Cameroon, South Africa and the United States.",
+    body: "Founder of MotorWise and Home237, with websites built for businesses in Cameroon and Italy.",
     icon: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" />,
   },
 ];

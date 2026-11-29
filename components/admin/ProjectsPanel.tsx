@@ -387,7 +387,7 @@ function ProjectForm({
           </div>
           <div>
             <label className={label} htmlFor="p-tagline">One-line summary</label>
-            <input id="p-tagline" className={input} value={f.tagline} placeholder="e.g. Online store for golf cart parts across the USA." onChange={(e) => set("tagline", e.target.value)} />
+            <input id="p-tagline" className={input} value={f.tagline} placeholder="e.g. Corporate website for a construction company in Italy." onChange={(e) => set("tagline", e.target.value)} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
