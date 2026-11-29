@@ -116,7 +116,7 @@ export default async function HomePage() {
             </span>
             <span
               aria-hidden="true"
-              className="reveal absolute bottom-[3%] right-[3%] z-20 bg-gradient-to-b from-[#c6e3f5] via-[#a9cbe0] to-[#a9cbe0]/30 bg-clip-text pb-[0.08em] text-[23vw] leading-[0.8] tracking-[-0.065em] text-transparent lg:bottom-auto lg:top-[40%] lg:text-[min(16vw,15.5rem)]"
+              className="reveal absolute bottom-[3%] right-[3%] z-20 bg-gradient-to-b from-[#c6e3f5] via-[#a9cbe0] to-[#a9cbe0]/30 bg-clip-text pb-[0.08em] text-[23vw] leading-[0.8] tracking-[-0.065em] text-transparent lg:bottom-auto lg:top-[52%] lg:text-[min(16vw,15.5rem)]"
               style={d(160)}
             >
               Joshua<span aria-hidden="true" className="ml-[0.05em] inline-block h-[0.17em] w-[0.17em] rounded-full bg-red-600" />
@@ -125,15 +125,15 @@ export default async function HomePage() {
 
           {/* Photo, edges faded into the page */}
           <picture
-            className="reveal absolute bottom-0 left-1/2 z-10 block aspect-square h-[86%] -translate-x-[46%] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_45%,transparent_100%)] lg:h-[100%]"
+            className="reveal absolute bottom-0 left-1/2 z-10 block aspect-[3/4] h-[90%] -translate-x-1/2 [mask-image:radial-gradient(ellipse_70%_65%_at_55%_50%,black_50%,transparent_100%)] lg:h-[100%]"
             style={d(80)}
           >
-            <source srcSet="/dobgima-joshua-foncham-hero.webp" type="image/webp" />
+            <source srcSet="/dobgima-joshua-foncham-desk.webp" type="image/webp" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/dobgima-joshua-foncham.png"
-              alt="Dobgima Joshua Foncham working on a laptop"
-              width={1080}
+              src="/dobgima-joshua-foncham-desk.jpg"
+              alt="Dobgima Joshua Foncham working at his desk"
+              width={810}
               height={1080}
               fetchPriority="high"
               className="h-full w-full object-cover"
