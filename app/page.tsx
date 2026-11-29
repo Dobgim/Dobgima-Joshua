@@ -109,14 +109,14 @@ export default async function HomePage() {
             <span className="sr-only">Dobgima Joshua Foncham, software engineer in {LOCATIONS_LABEL}</span>
             <span
               aria-hidden="true"
-              className="reveal absolute left-[3%] top-[5%] z-0 text-[23vw] leading-[0.8] tracking-[-0.065em] text-[#bcdcf0] lg:top-[4%] lg:text-[min(16vw,15.5rem)]"
+              className="reveal pointer-events-none absolute left-[3%] top-[4%] z-20 text-[19vw] leading-[0.8] tracking-[-0.065em] text-[#bcdcf0] lg:top-[5%] lg:text-[min(11.5vw,11rem)]"
               style={d(0)}
             >
               Dobgima
             </span>
             <span
               aria-hidden="true"
-              className="reveal absolute bottom-[3%] right-[3%] z-20 bg-gradient-to-b from-[#c6e3f5] via-[#a9cbe0] to-[#a9cbe0]/30 bg-clip-text pb-[0.08em] text-[23vw] leading-[0.8] tracking-[-0.065em] text-transparent lg:bottom-auto lg:top-[40%] lg:text-[min(16vw,15.5rem)]"
+              className="reveal pointer-events-none absolute bottom-[3%] right-[3%] z-20 bg-gradient-to-b from-[#c6e3f5] via-[#a9cbe0] to-[#a9cbe0]/30 bg-clip-text pb-[0.08em] text-[19vw] leading-[0.8] tracking-[-0.065em] text-transparent lg:bottom-auto lg:top-[46%] lg:text-[min(11.5vw,11rem)]"
               style={d(160)}
             >
               Joshua<span aria-hidden="true" className="ml-[0.05em] inline-block h-[0.17em] w-[0.17em] rounded-full bg-red-600" />
@@ -125,7 +125,7 @@ export default async function HomePage() {
 
           {/* Photo, edges faded into the page */}
           <picture
-            className="reveal absolute bottom-0 left-1/2 z-10 block aspect-square h-[86%] -translate-x-[46%] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_45%,transparent_100%)] lg:h-[100%]"
+            className="reveal group absolute bottom-0 left-1/2 z-10 block aspect-square h-[86%] -translate-x-[46%] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_45%,transparent_100%)] lg:h-[100%]"
             style={d(80)}
           >
             <source srcSet="/dobgima-joshua-foncham-hero.webp" type="image/webp" />
@@ -136,7 +136,7 @@ export default async function HomePage() {
               width={1080}
               height={1080}
               fetchPriority="high"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 group-hover:scale-[1.06] group-hover:brightness-125 motion-reduce:transition-none"
             />
           </picture>
 
