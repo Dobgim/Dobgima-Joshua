@@ -21,6 +21,7 @@ import {
   WHATSAPP_URL,
 } from "@/lib/config";
 import { getProjects } from "@/lib/projects";
+import { displayFont } from "@/lib/fonts";
 import { getApprovedReviews } from "@/lib/reviews";
 import { personSchema, webSiteSchema } from "@/lib/schema";
 
@@ -95,116 +96,105 @@ export default async function HomePage() {
       <JsonLd data={[personSchema(), webSiteSchema()]} />
 
       {/* ───────── Hero ───────── */}
-      <section className="-mt-10 border-b border-zinc-200 pb-16 pt-12 sm:pt-20 lg:pb-20 dark:border-zinc-800">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-          {/* Text */}
-          <div className="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left">
-            <p
-              className="reveal text-base font-semibold text-sky-700 sm:text-lg dark:text-sky-400"
+      {/* Full-bleed dark stage: giant name split around the photo. */}
+      <section className="relative -mt-10 mx-[calc(50%-50vw)] overflow-hidden bg-[#0b0c0f] text-white">
+        <div className="relative mx-auto h-[118vw] max-w-[1440px] sm:h-[96vw] lg:h-[min(90vh,880px)] lg:min-h-[640px]">
+          {/* Soft light behind the head */}
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[2%] h-[80%] w-[95%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(186_222_243/0.42),rgb(186_222_243/0.12)_55%,transparent)] lg:w-[70%]"
+          />
+
+          <h1 className={`${displayFont.className} select-none`}>
+            <span className="sr-only">Dobgima Joshua Foncham, software engineer in {LOCATIONS_LABEL}</span>
+            <span
+              aria-hidden="true"
+              className="reveal absolute left-[3%] top-[5%] z-0 text-[23vw] leading-[0.8] tracking-[-0.065em] text-[#bcdcf0] lg:top-[4%] lg:text-[min(16vw,15.5rem)]"
               style={d(0)}
             >
-              Software Engineer · {LOCATIONS_LABEL}
-            </p>
-
-            <h1
-              className="reveal mt-6 text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-zinc-950 sm:text-6xl lg:text-7xl dark:text-white"
-              style={d(80)}
-            >
-              Dobgima Joshua <br className="hidden sm:block" />
-              Foncham<span className="text-sky-700 dark:text-sky-400">.</span>
-            </h1>
-
-            <p
-              className="reveal mx-auto mt-7 max-w-xl text-lg leading-relaxed text-zinc-600 sm:text-xl lg:mx-0 dark:text-zinc-400"
+              Dobgima
+            </span>
+            <span
+              aria-hidden="true"
+              className="reveal absolute bottom-[3%] right-[3%] z-20 bg-gradient-to-b from-[#c6e3f5] via-[#a9cbe0] to-[#a9cbe0]/30 bg-clip-text pb-[0.08em] text-[23vw] leading-[0.8] tracking-[-0.065em] text-transparent lg:bottom-auto lg:top-[40%] lg:text-[min(16vw,15.5rem)]"
               style={d(160)}
             >
-              I help small and medium-sized businesses build professional
-              websites and web applications that attract customers and improve
-              their operations.
-            </p>
+              Joshua<span aria-hidden="true" className="ml-[0.05em] inline-block h-[0.17em] w-[0.17em] rounded-full bg-red-600" />
+            </span>
+          </h1>
 
-            <div
-              className="reveal mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
-              style={d(240)}
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener"
-                className="btn-lift group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-zinc-950 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 sm:w-auto dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-white">
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                </span>
-                Apply to work with me
-              </a>
-              <Link
-                href="/projects"
-                className="group inline-flex items-center gap-2 px-2 py-3 text-base font-semibold text-zinc-800 dark:text-zinc-200"
-              >
-                <span className="link-draw">View selected work</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
+          {/* Photo, edges faded into the page */}
+          <picture
+            className="reveal absolute bottom-0 left-1/2 z-10 block aspect-square h-[86%] -translate-x-[46%] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_45%,transparent_100%)] lg:h-[100%]"
+            style={d(80)}
+          >
+            <source srcSet="/dobgima-joshua-foncham-hero.webp" type="image/webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/dobgima-joshua-foncham.png"
+              alt="Dobgima Joshua Foncham working on a laptop"
+              width={1080}
+              height={1080}
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
+          </picture>
 
-            <dl
-              className="reveal mx-auto mt-14 grid max-w-xl grid-cols-3 divide-x divide-zinc-200 border-t border-zinc-200 pt-8 text-left lg:mx-0 dark:divide-zinc-800 dark:border-zinc-800"
-              style={d(320)}
-            >
-              <div className="flex flex-col-reverse justify-end pr-4">
-                <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Projects</dt>
-                <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                  <CountUp to={projects.length} suffix="+" />
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse justify-end px-4">
-                <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Businesses founded</dt>
-                <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white"><CountUp to={2} /></dd>
-              </div>
-              <div className="flex flex-col-reverse justify-end pl-4">
-                <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Available worldwide</dt>
-                <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">Remote</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Portrait: background removed, sits directly on the page */}
-          <div className="reveal order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end" style={d(120)}>
-            <figure className="portrait-zoom relative w-72 sm:w-96 lg:w-[26rem]">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-[8%] left-1/2 aspect-square w-[88%] -translate-x-1/2 rounded-full bg-gradient-to-b from-sky-100 to-sky-50/0 dark:from-zinc-200 dark:to-zinc-200/0"
-              />
-              <picture className="relative block">
-                <source srcSet="/dobgima-joshua-foncham-portrait.webp" type="image/webp" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/dobgima-joshua-foncham-portrait.png"
-                  alt="Dobgima Joshua Foncham, software engineer"
-                  width={720}
-                  height={680}
-                  fetchPriority="high"
-                  className="relative h-auto w-full"
-                />
-              </picture>
-              <figcaption className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-xl bg-white px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgb(0_0_0/0.25)] ring-1 ring-zinc-200 lg:-left-10 lg:translate-x-0 dark:bg-zinc-900 dark:ring-zinc-800">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
-                    <rect x="3" y="7" width="18" height="13" rx="2" />
-                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-zinc-950 dark:text-white">Founder, MotorWise</span>
-                  <span className="block text-xs text-zinc-500 dark:text-zinc-400">Fleet maintenance software</span>
-                </span>
-              </figcaption>
-            </figure>
-          </div>
+          <p className="absolute right-[4%] top-6 z-30 hidden text-sm font-medium text-zinc-400 lg:block">
+            Software Engineer · {LOCATIONS_LABEL}
+          </p>
         </div>
 
+        {/* Intro and actions: below the photo on phones, overlaid along the bottom on desktop */}
+        <div className="relative z-30 mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pb-14 pt-2 lg:absolute lg:inset-x-0 lg:bottom-10 lg:flex-row lg:items-end lg:justify-between lg:pl-[4%] lg:pr-32 lg:pb-0">
+          <div className="reveal max-w-md" style={d(240)}>
+            <p className="text-sm font-medium text-sky-300 lg:hidden">Software Engineer · {LOCATIONS_LABEL}</p>
+            <p className="mt-2 text-lg leading-relaxed text-zinc-300 lg:mt-0">
+              I help small and medium-sized businesses build professional websites and web
+              applications that attract customers and improve their operations. Founder of{" "}
+              <strong className="font-semibold text-white">MotorWise</strong>.
+            </p>
+          </div>
+          <div className="reveal flex flex-wrap gap-3" style={d(320)}>
+            <Link
+              href="/projects"
+              className="btn-lift inline-flex items-center justify-center rounded-full bg-[#bcdcf0] px-7 py-3.5 text-base font-semibold text-zinc-950 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              See the work
+            </Link>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+              className="btn-lift inline-flex items-center justify-center gap-2.5 rounded-full border border-zinc-600 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+              Let&apos;s talk
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-zinc-200 pb-16 pt-14 dark:border-zinc-800">
+        <dl className="reveal mx-auto grid max-w-2xl grid-cols-3 divide-x divide-zinc-200 text-center dark:divide-zinc-800">
+          <div className="flex flex-col-reverse justify-end px-4">
+            <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Projects</dt>
+            <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+              <CountUp to={projects.length} suffix="+" />
+            </dd>
+          </div>
+          <div className="flex flex-col-reverse justify-end px-4">
+            <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Businesses founded</dt>
+            <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white"><CountUp to={2} /></dd>
+          </div>
+          <div className="flex flex-col-reverse justify-end px-4">
+            <dt className="mt-1 text-xs font-medium uppercase leading-snug tracking-wider text-zinc-500 dark:text-zinc-400">Available worldwide</dt>
+            <dd className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">Remote</dd>
+          </div>
+        </dl>
+
         {/* Technologies */}
-        <div className="reveal mt-20 text-center" style={d(400)}>
+        <div className="reveal mt-16 text-center">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
             Technologies I work with
           </p>
