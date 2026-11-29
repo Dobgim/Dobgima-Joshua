@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProjectCard from "@/components/ProjectCard";
+import ProjectFilter from "@/components/ProjectFilter";
 import JsonLd from "@/components/JsonLd";
 import { projectListSchema, webPageSchema } from "@/lib/schema";
 import { FULL_NAME } from "@/lib/config";
-import { getProjects } from "@/lib/projects";
+import { PROJECT_CATEGORIES, categorySlug, getProjects } from "@/lib/projects";
 
 const description = `Projects by ${FULL_NAME}: MotorWise, Home237, Merit Leaders, FoodieExpress, Cushman Golf Carts SA and more, with case studies.`;
 
@@ -20,6 +21,16 @@ export const revalidate = 60;
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
+  const categories = PROJECT_CATEGORIES.map((name) => ({
+    name,
+    slug: categorySlug(name),
+    count: projects.filter((p) => p.category === name).length,
+  })).filter((c) => c.count > 0);
+  const items = projects.map((project) => ({
+    key: project.slug,
+    category: project.category ? categorySlug(project.category) : null,
+    node: <ProjectCard project={project} />,
+  }));
   return (
     <>
       <JsonLd data={[webPageSchema({ type: "CollectionPage", path: "/projects", name: `Projects by ${FULL_NAME}`, description }), projectListSchema(projects)]} />
@@ -43,11 +54,7 @@ export default async function ProjectsPage() {
         </Link>
         .
       </p>
-      <div data-reveal-group className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      <ProjectFilter categories={categories} items={items} />
     </>
   );
 }

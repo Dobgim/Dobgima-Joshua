@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
-import { PROJECT_KINDS, type ProjectRow } from "@/lib/projects";
+import { PROJECT_CATEGORIES, PROJECT_KINDS, type ProjectRow } from "@/lib/projects";
 
 const BUCKET = "project-images";
 
@@ -41,6 +41,7 @@ interface FormState {
   name: string;
   tagline: string;
   kind: string;
+  category: string;
   role: string;
   live_url: string;
   live_url_note: string;
@@ -62,6 +63,7 @@ const emptyForm: FormState = {
   name: "",
   tagline: "",
   kind: "",
+  category: "",
   role: "Developer",
   live_url: "",
   live_url_note: "",
@@ -83,6 +85,7 @@ const toForm = (r: ProjectRow): FormState => ({
   name: r.name,
   tagline: r.tagline,
   kind: r.kind ?? "",
+  category: r.category ?? "",
   role: r.role,
   live_url: r.live_url ?? "",
   live_url_note: r.live_url_note ?? "",
@@ -178,6 +181,7 @@ export default function ProjectsPanel({ session }: { session: Session }) {
         initial={editing.form}
         isNew={editing.isNew}
         existingSlugs={rows.map((r) => r.slug)}
+        hasCategoryColumn={rows.some((r) => "category" in r)}
         nextOrder={(rows.length + 1) * 10}
         onCancel={() => setEditing(null)}
         onSaved={async (name) => {
@@ -260,6 +264,7 @@ function ProjectForm({
   isNew,
   existingSlugs,
   nextOrder,
+  hasCategoryColumn,
   onCancel,
   onSaved,
 }: {
@@ -267,6 +272,7 @@ function ProjectForm({
   isNew: boolean;
   existingSlugs: string[];
   nextOrder: number;
+  hasCategoryColumn: boolean;
   onCancel: () => void;
   onSaved: (name: string) => void | Promise<void>;
 }) {
@@ -325,6 +331,8 @@ function ProjectForm({
       name: f.name.trim(),
       tagline: f.tagline.trim(),
       kind: f.kind || null,
+      // Only sent once the category column exists (supabase/project-categories.sql).
+      ...(hasCategoryColumn ? { category: f.category || null } : {}),
       role: f.role.trim(),
       live_url: f.live_url.trim() || null,
       live_url_note: f.live_url_note.trim() || null,
@@ -387,6 +395,13 @@ function ProjectForm({
               <select id="p-kind" className={input} value={f.kind} onChange={(e) => set("kind", e.target.value)}>
                 <option value="">Not set</option>
                 {PROJECT_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={label} htmlFor="p-category">Industry (filter on the projects page)</label>
+              <select id="p-category" className={input} value={f.category} disabled={!hasCategoryColumn} title={hasCategoryColumn ? undefined : "Run supabase/project-categories.sql to enable"} onChange={(e) => set("category", e.target.value)}>
+                <option value="">Automatic</option>
+                {PROJECT_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>

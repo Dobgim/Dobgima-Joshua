@@ -21,10 +21,52 @@ export interface Project {
   screenshot?: string;
   /** Extra screenshots of inner pages and app screens. */
   gallery?: { src: string; caption: string }[];
+  /** Industry, used by the filter on /projects. */
+  category?: ProjectCategory;
 }
 
 export const PROJECT_KINDS = ["Own product", "Co-founded startup", "Client project", "Personal project", "Demo"] as const;
 export type ProjectKind = (typeof PROJECT_KINDS)[number];
+
+/** Industries shown as filters on /projects, in display order. */
+export const PROJECT_CATEGORIES = [
+  "Automotive",
+  "Construction & Engineering",
+  "Education",
+  "E-commerce & Retail",
+  "Real Estate",
+  "Logistics",
+  "Business Tools",
+] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
+/** Used until a project has a category saved in the database. */
+const DEFAULT_CATEGORIES: Record<string, ProjectCategory> = {
+  motorwise: "Automotive",
+  "cushman-golf-carts": "Automotive",
+  "best-golf-carts-usa": "Automotive",
+  "building-project": "Construction & Engineering",
+  "tecno-costruzioni": "Construction & Engineering",
+  "webuild-group": "Construction & Engineering",
+  "merit-leaders": "Education",
+  welearn: "Education",
+  "school-management-system": "Education",
+  "yadims-fabrics": "E-commerce & Retail",
+  foodieexpress: "E-commerce & Retail",
+  home237: "Real Estate",
+  "logistics-tracking-platform": "Logistics",
+  "booking-system": "Business Tools",
+};
+
+function resolveCategory(slug: string, saved?: string | null): ProjectCategory | undefined {
+  const valid = PROJECT_CATEGORIES.find((c) => c === saved);
+  return valid ?? DEFAULT_CATEGORIES[slug];
+}
+
+/** URL-friendly form, e.g. "E-commerce & Retail" -> "e-commerce-and-retail". */
+export function categorySlug(category: string): string {
+  return category.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 import { SUPABASE_URL, supabaseHeaders } from "./supabase-public";
 import { seedProjects } from "./projects-seed";
@@ -51,6 +93,8 @@ export interface ProjectRow {
   result: string;
   screenshot: string | null;
   gallery: { src: string; caption: string }[];
+  /** Absent until supabase/project-categories.sql has been run. */
+  category?: string | null;
 }
 
 export function rowToProject(r: ProjectRow): Project {
@@ -73,6 +117,7 @@ export function rowToProject(r: ProjectRow): Project {
     kind: r.kind ?? undefined,
     screenshot: r.screenshot || undefined,
     gallery: r.gallery?.length ? r.gallery : undefined,
+    category: resolveCategory(r.slug, r.category),
   };
 }
 
@@ -90,7 +135,7 @@ export async function getProjects(): Promise<Project[]> {
     return ((await res.json()) as ProjectRow[]).map(rowToProject);
   } catch {
     // The database is the source of truth; the snapshot only keeps builds working offline.
-    return seedProjects;
+    return seedProjects.map((p) => ({ ...p, category: p.category ?? resolveCategory(p.slug) }));
   }
 }
 
